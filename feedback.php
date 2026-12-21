@@ -16,7 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($name === '' || mb_strlen($name) > 50) { 
         $errors[] = 'Isi nama (tidak melebihi 50 aksara).'; 
     } 
-    if ($email === '' ) { 
+    if ($email === false ) { 
         $errors[] = 'Isi email (tidak melebihi 50 aksara).'; 
     }
     if (!is_int($rating)) { 
