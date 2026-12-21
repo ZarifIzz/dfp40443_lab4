@@ -1,13 +1,13 @@
 <?php 
 require_once __DIR__ . '/security.php'; 
- 
 $errors = []; 
 $success = false; 
 $name = trim((string) filter_input(INPUT_POST, 'name')); 
+$rowemail = trim((string) filter_input(INPUT_POST, 'email'));
+$email = filter_input(FILTER_VALIDATE_EMAIL, 'email');
 $rating = filter_input(INPUT_POST, 'rating', FILTER_VALIDATE_INT, [ 
     'options' => ['min_range' => 1, 'max_range' => 5], 
 ]); 
- 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') { 
     if (!isValidToken((string) filter_input(INPUT_POST, 'token'))) { 
         http_response_code(403); 
@@ -16,6 +16,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($name === '' || mb_strlen($name) > 50) { 
         $errors[] = 'Isi nama (tidak melebihi 50 aksara).'; 
     } 
+    if ($email === '' ) { 
+        $errors[] = 'Isi email (tidak melebihi 50 aksara).'; 
+    }
     if (!is_int($rating)) { 
         $errors[] = 'Beri penilaian dari 1 hingga 5.'; 
     } 
