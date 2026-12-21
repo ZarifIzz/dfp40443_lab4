@@ -4,7 +4,7 @@ $errors = [];
 $success = false; 
 $name = trim((string) filter_input(INPUT_POST, 'name')); 
 $rowemail = trim((string) filter_input(INPUT_POST, 'email'));
-$email = filter_input($rowemail,FILTER_VALIDATE_EMAIL);
+$email = filter_var($rowemail,FILTER_VALIDATE_EMAIL);
 $rating = filter_input(INPUT_POST, 'rating', FILTER_VALIDATE_INT, [ 
     'options' => ['min_range' => 1, 'max_range' => 5], 
 ]); 
